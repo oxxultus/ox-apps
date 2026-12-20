@@ -76,8 +76,13 @@ if (rail) {
 const download = document.querySelector('[data-release-repo]');
 if (download) {
   const repo = download.dataset.releaseRepo;
-  const base = 'https://github.com/' + repo + '/releases/';
-  const cacheKey = 'release:' + repo;
+  // GitHub repository IDs survive renames. Keep the owner fixed for download links.
+  const repoId = download.dataset.repoId;
+  function repositoryUrl(name) {
+    if (!/^oxxultus\/[a-z0-9][a-z0-9_.-]*$/i.test(name)) throw new Error('Unexpected release owner');
+    return 'https://github.com/' + name;
+  }
+  const cacheKey = 'release:' + repoId;
   const section = document.querySelector('#release');
   const date = section.querySelector('time');
   const version = document.querySelector('dl div:last-child dd');
@@ -91,6 +96,10 @@ if (download) {
     const day = new Intl.DateTimeFormat('ko-KR', {
       timeZone:'Asia/Seoul', year:'numeric', month:'long', day:'numeric'
     }).format(new Date(data.published));
+    const source = repositoryUrl(data.repo);
+    const base = source + '/releases/';
+    document.querySelector('[data-source]').href = source;
+    document.querySelector('[data-history]').href = source + '/releases';
     download.href = base + 'download/' + data.tag + '/' + data.file;
     version.textContent = number;
     date.dateTime = data.published;
@@ -102,15 +111,17 @@ if (download) {
   }
   async function refreshRelease() {
     try {
-      const saved = localStorage.getItem(cacheKey);
-      if (saved) applyRelease(JSON.parse(saved));
+      const saved = localStorage.getItem(cacheKey) || localStorage.getItem('release:' + repo);
+      if (saved) applyRelease({repo,...JSON.parse(saved)});
     } catch { /* Storage may be blocked. */ }
-    const response = await fetch('https://api.github.com/repos/' + repo + '/releases/latest', {
+    const response = await fetch('https://api.github.com/repositories/' + repoId + '/releases/latest', {
       signal: AbortSignal.timeout(8000), credentials:'omit', cache:'no-cache'
     });
     if (!response.ok) return;
     const release = await response.json();
     if (release.draft || release.prerelease || !release.published_at) return;
+    const name = new URL(release.html_url).pathname.split('/').slice(1,3).join('/');
+    const base = repositoryUrl(name) + '/releases/';
     const candidates = release.assets.filter(asset =>
       asset.state === 'uploaded' && asset.size > 0 &&
       asset.browser_download_url === base + 'download/' + release.tag_name + '/' + asset.name);
@@ -119,7 +130,7 @@ if (download) {
     if (!dmg) return;
     const notes = (release.body || '').trim().replace(/\*\*|\x60/g,'')
       .replace(/^#+\s+/gm,'').replace(/^[*-] /gm,'• ').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1');
-    const data = {tag:release.tag_name, file:dmg.name, published:release.published_at,
+    const data = {repo:name, tag:release.tag_name, file:dmg.name, published:release.published_at,
       notes:notes.length > 420 ? notes.slice(0,417) + '…' : notes};
     if (applyRelease(data)) localStorage.setItem(cacheKey, JSON.stringify(data));
   }

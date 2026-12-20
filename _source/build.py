@@ -36,6 +36,7 @@ items={
 'Java · Spring Boot · FastAPI · Docker',
 [('프로젝트 생성','React, Vue, Next.js, Spring Boot 등 만들고 싶은 서비스에 맞는 구성을 선택합니다.'),('빌드 상태 확인','격리된 환경에서 빌드를 실행하고 진행 로그를 실시간으로 확인합니다.'),('결과 탐색','생성된 폴더와 파일을 트리로 살펴보고 각 파일의 내용을 확인합니다.')],[],flow=[('요청','서비스와 기술 선택'),('생성','파일과 코드 작성'),('빌드','실행 결과 확인')])
 }
+release_ids={'bettermac':1495728684}
 apps=['bettermac','moyeoul']
 projects=[key for key in items if key not in apps]
 keys=apps+projects
@@ -72,7 +73,7 @@ for key,d in items.items():
  group='Apps' if key in apps else 'Projects'
  action=''
  if d['release']:
-  action=f'<a class="primary" data-release-repo="oxxultus/{key}" href="{d["repo"]}/releases/download/{d["release"]}">다운로드</a><small>Apple Silicon · DMG</small>'
+  action=f'<a class="primary" data-release-repo="{d["repo"].split("github.com/")[1]}" data-repo-id="{release_ids[key]}" href="{d["repo"]}/releases/download/{d["release"]}">다운로드</a><small>Apple Silicon · DMG</small>'
  elif d['repo']:
   action=f'<a class="primary" href="{d["repo"]}">GitHub에서 보기 ↗</a>'
  else:
@@ -95,7 +96,7 @@ for key,d in items.items():
   content+='<section><h2>작동 방식</h2><ol class="flow">'+''.join(f'<li><small>0{i}</small><strong>{a}</strong><p>{b}</p></li>' for i,(a,b) in enumerate(d['flow'],1))+'</ol></section>'
  content+=f'<section id="about"><h2>소개</h2><p>{d["desc"]}</p><div class="details">'+''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a,b in d['features'])+'</div></section>'
  content+=f'<section><h2>정보</h2><div class="info"><span>사용 기술</span><strong>{d["stack"]}</strong></div>'
- if d['repo']:content+=f'<a class="info" href="{d["repo"]}"><span>소스 코드</span>GitHub ↗</a>'
- if d['release']:content+=f'<a class="info" href="{d["repo"]}/releases"><span>버전 기록</span>릴리스 보기 ↗</a>'
+ if d['repo']:content+=f'<a class="info" data-source href="{d["repo"]}"><span>소스 코드</span>GitHub ↗</a>'
+ if d['release']:content+=f'<a class="info" data-history href="{d["repo"]}/releases"><span>버전 기록</span>릴리스 보기 ↗</a>'
  content+='</section>'+listing('다른 앱과 프로젝트',[keys[(keys.index(key)+j)%len(keys)] for j in (1,2,3)],'../')
  Path(key,'index.html').write_text(page(name,d['subtitle'],content,key))
