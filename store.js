@@ -71,3 +71,57 @@ if (rail) {
   };
   dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 }
+
+// Keep the bundled download working without JavaScript or GitHub API access.
+const download = document.querySelector('[data-release-repo]');
+if (download) {
+  const repo = download.dataset.releaseRepo;
+  const base = 'https://github.com/' + repo + '/releases/';
+  const cacheKey = 'release:' + repo;
+  const section = document.querySelector('#release');
+  const date = section.querySelector('time');
+  const version = document.querySelector('dl div:last-child dd');
+  const fallback = version.textContent;
+  function applyRelease(data) {
+    if (!/^v?\d+(?:\.\d+){1,3}$/.test(data.tag) ||
+        !/^[a-z0-9._-]+[-_.](arm64|aarch64|universal)\.dmg$/i.test(data.file) ||
+        typeof data.notes !== 'string' || !Number.isFinite(Date.parse(data.published))) return false;
+    const number = data.tag.replace(/^v/, '');
+    if (number.localeCompare(fallback, 'en', {numeric:true}) < 0) return false;
+    const day = new Intl.DateTimeFormat('ko-KR', {
+      timeZone:'Asia/Seoul', year:'numeric', month:'long', day:'numeric'
+    }).format(new Date(data.published));
+    download.href = base + 'download/' + data.tag + '/' + data.file;
+    version.textContent = number;
+    date.dateTime = data.published;
+    date.textContent = day;
+    section.querySelector('a').href = base + 'tag/' + data.tag;
+    section.querySelector('p').textContent = data.notes;
+    section.hidden = false;
+    return true;
+  }
+  async function refreshRelease() {
+    try {
+      const saved = localStorage.getItem(cacheKey);
+      if (saved) applyRelease(JSON.parse(saved));
+    } catch { /* Storage may be blocked. */ }
+    const response = await fetch('https://api.github.com/repos/' + repo + '/releases/latest', {
+      signal: AbortSignal.timeout(8000), credentials:'omit', cache:'no-cache'
+    });
+    if (!response.ok) return;
+    const release = await response.json();
+    if (release.draft || release.prerelease || !release.published_at) return;
+    const candidates = release.assets.filter(asset =>
+      asset.state === 'uploaded' && asset.size > 0 &&
+      asset.browser_download_url === base + 'download/' + release.tag_name + '/' + asset.name);
+    const dmg = candidates.find(a => /[-_.](arm64|aarch64)\.dmg$/i.test(a.name)) ||
+                candidates.find(a => /[-_.]universal\.dmg$/i.test(a.name));
+    if (!dmg) return;
+    const notes = (release.body || '').trim().replace(/\*\*|\x60/g,'')
+      .replace(/^#+\s+/gm,'').replace(/^[*-] /gm,'• ').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1');
+    const data = {tag:release.tag_name, file:dmg.name, published:release.published_at,
+      notes:notes.length > 420 ? notes.slice(0,417) + '…' : notes};
+    if (applyRelease(data)) localStorage.setItem(cacheKey, JSON.stringify(data));
+  }
+  refreshRelease().catch(() => { /* Leave the last validated release in place. */ });
+}

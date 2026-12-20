@@ -90,3 +90,7 @@ h2{font-size:22px}.details,.flow{grid-template-columns:1fr;gap:18px}.flow{gap:28
 .rail{gap:12px}.liminal .shot,.bettermac .shot{width:92%}
 #about>p{font-size:16px}.info{font-size:14px}.grid{gap:20px}.tile{gap:11px}.tile small{font-size:12px}.tile b{padding:5px 12px}.icon{width:58px}
 }
+#release .head{margin-bottom:4px}
+#release a{color:var(--blue);font-size:14px}
+#release p{white-space:pre-line;overflow-wrap:anywhere;max-width:840px;margin-top:12px;line-height:1.65}
+#release p:empty{display:none}

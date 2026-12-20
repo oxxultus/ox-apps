@@ -75,7 +75,7 @@ for key,d in items.items():
  group='Apps' if key in keys[:3] else 'Projects'
  action=''
  if d['release']:
-  action=f'<a class="primary" href="{d["repo"]}/releases/download/{d["release"]}">다운로드</a><small>Apple Silicon · DMG</small>'
+  action=f'<a class="primary" data-release-repo="oxxultus/{key}" href="{d["repo"]}/releases/download/{d["release"]}">다운로드</a><small>Apple Silicon · DMG</small>'
  elif d['repo']:
   action=f'<a class="primary" href="{d["repo"]}">GitHub에서 보기 ↗</a>'
  else:
@@ -89,6 +89,11 @@ for key,d in items.items():
   cards=''.join(f'<button class="shot" aria-label="{label} 확대"><img src="{img}.png" alt="{label}"></button>' for img,label in d['shots'])
   content+=f'''<section class="gallery {key}"><div class="head"><h2>미리보기</h2><div class="arrows"><button aria-label="이전 화면">‹</button><button aria-label="다음 화면">›</button></div></div><div class="rail">{cards}</div></section>
 <dialog aria-label="화면 확대"><button class="close" aria-label="닫기">×</button><img alt=""><div><button aria-label="이전 이미지">‹</button><span></span><button aria-label="다음 이미지">›</button></div></dialog>'''
+ if d['release']:
+  content+='''<section id="release" hidden>
+<div class="head"><h2>새로운 기능</h2><a href="">릴리스 노트 ↗</a></div>
+<small><time></time></small><p></p>
+</section>'''
  if d['flow']:
   content+='<section><h2>작동 방식</h2><ol class="flow">'+''.join(f'<li><small>0{i}</small><strong>{a}</strong><p>{b}</p></li>' for i,(a,b) in enumerate(d['flow'],1))+'</ol></section>'
  content+=f'<section id="about"><h2>소개</h2><p>{d["desc"]}</p><div class="details">'+''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a,b in d['features'])+'</div></section>'
