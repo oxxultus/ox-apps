@@ -1,6 +1,6 @@
 # Oxxultus Apps
 
-[앱과 프로젝트 둘러보기](https://oxxultus.github.io/apps/)
+[앱과 프로젝트 둘러보기](https://oxxultus.github.io/ox-apps/)
 
 앱 정보, 다운로드 주소, 미리보기 순서는 [_source/build.py](_source/build.py)에서 관리합니다. 이미지는 앱별 폴더에 두고 아래 명령으로 정적 페이지를 다시 생성합니다.
 
