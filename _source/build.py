@@ -16,11 +16,6 @@ items={
  ('화면과 잠자기 설정','디스플레이별 밝기와 해상도, 주사율을 바꾸고 긴 작업이 끝날 때까지 잠자기 방지 타이머를 설정하세요.'),
  ('기종별 지원 범위','충전 제어와 팬 센서 접근에는 각각 헬퍼 승인이 필요합니다. 팬이 없는 MacBook Air에서는 팬 제어가 표시되지 않습니다. macOS와 펌웨어에 따라 충전 상한이 적용되지 않거나 잔량 보정 중 일시적으로 초과될 수 있습니다.')],
 [('popup','메뉴 막대 제어판'),('compact','간결한 보기'),('editing','카드 편집'),('widget-combined','데스크탑 위젯')],github+'bettermac','v0.5.4/BetterMac-0.5.4-arm64.dmg'),
-'liminal':item('Liminal','여러 AI 모델을 한 곳에서','생산성','macOS 13+','1.0.6',
-'Liminal은 여러 AI 모델과 직접 운영하는 FastAPI 서버를 한곳에서 쓰는 Mac용 대화 앱입니다. 작업별로 대화 세션을 나누고, 긴 대화는 기록을 요약해 이어갈 수 있습니다. 반복하는 작업은 자동화 대시보드에서 실행 일정을 관리하세요.',
-'TypeScript · Electron · FastAPI',
-[('모델 선택','글을 다듬을 때와 코드를 검토할 때 각각 사용할 모델을 선택하세요. OpenAI, Anthropic, Google 등 여러 공급자를 지원합니다.'),('플러그인 관리','로컬 기능이나 원격 서버를 연결합니다. Liminal의 플러그인은 자체 규격을 사용하며 표준 MCP와 호환되지 않습니다.'),('반복 작업','자동화 대시보드에서 작업을 등록하고 실행 일정을 관리합니다.')],
-[('main','AI 대화'),('plugins','플러그인 관리'),('automation','자동화 대시보드')],github+'liminal','v1.0.6/Liminal.Desktop-1.0.6-arm64.dmg'),
 'moyeoul':item('Moyeoul','친구와 함께 가꾸는 작은 농장','생활 게임','iOS','',
 '모여울은 작은 텃밭에서 시작하는 3D 생활 게임입니다. 농장에서 작물을 수확하고, 작은 차를 타고 시계탑이 있는 마을로 떠나 보세요. 친구와 함께 농장을 가꾸거나 곁을 따라다니는 새와 상점가를 둘러볼 수 있습니다.',
 'Unity · C# · iOS',
@@ -41,7 +36,9 @@ items={
 'Java · Spring Boot · FastAPI · Docker',
 [('프로젝트 생성','React, Vue, Next.js, Spring Boot 등 만들고 싶은 서비스에 맞는 구성을 선택합니다.'),('빌드 상태 확인','격리된 환경에서 빌드를 실행하고 진행 로그를 실시간으로 확인합니다.'),('결과 탐색','생성된 폴더와 파일을 트리로 살펴보고 각 파일의 내용을 확인합니다.')],[],flow=[('요청','서비스와 기술 선택'),('생성','파일과 코드 작성'),('빌드','실행 결과 확인')])
 }
-keys=list(items)
+apps=['bettermac','moyeoul']
+projects=[key for key in items if key not in apps]
+keys=apps+projects
 def icon(k,base):
  return f'<span class="icon {k}"><img src="{base}{k}/icon.png" alt=""></span>'
 def tile(k,base):
@@ -68,11 +65,11 @@ home='''<div class="headline"><h1>앱과 프로젝트</h1><input type="search" a
 <a href="bettermac/" class="feature mac"><strong>BetterMac</strong><span>메뉴 막대에서 충전 상한과 팬 속도 조절</span><img src="bettermac/popup.png" alt=""></a>
 <a href="moyeoul/" class="feature village"><strong>Moyeoul</strong><span>친구와 함께하는 여울 마을 이야기</span><img src="moyeoul/play3.png" alt=""></a>
 </div>'''
-home+=listing('Apps',keys[:3],'./')+listing('Projects',keys[3:],'./')+'<p role="status" hidden>검색 결과가 없습니다. 다른 이름이나 기능으로 검색해 보세요.</p>'
+home+=listing('Apps',apps,'./')+listing('Projects',projects,'./')+'<p role="status" hidden>검색 결과가 없습니다. 다른 이름이나 기능으로 검색해 보세요.</p>'
 Path('index.html').write_text(page('앱과 프로젝트','Oxxultus의 앱과 프로젝트를 둘러보세요.',home))
 for key,d in items.items():
  name=d['name']
- group='Apps' if key in keys[:3] else 'Projects'
+ group='Apps' if key in apps else 'Projects'
  action=''
  if d['release']:
   action=f'<a class="primary" data-release-repo="oxxultus/{key}" href="{d["repo"]}/releases/download/{d["release"]}">다운로드</a><small>Apple Silicon · DMG</small>'
@@ -100,5 +97,5 @@ for key,d in items.items():
  content+=f'<section><h2>정보</h2><div class="info"><span>사용 기술</span><strong>{d["stack"]}</strong></div>'
  if d['repo']:content+=f'<a class="info" href="{d["repo"]}"><span>소스 코드</span>GitHub ↗</a>'
  if d['release']:content+=f'<a class="info" href="{d["repo"]}/releases"><span>버전 기록</span>릴리스 보기 ↗</a>'
- content+='</section>'+listing('다른 앱과 프로젝트',[keys[(keys.index(key)+j)%6] for j in (1,2,3)],'../')
+ content+='</section>'+listing('다른 앱과 프로젝트',[keys[(keys.index(key)+j)%len(keys)] for j in (1,2,3)],'../')
  Path(key,'index.html').write_text(page(name,d['subtitle'],content,key))

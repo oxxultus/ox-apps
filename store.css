@@ -55,9 +55,8 @@ dt{font-size:13px}dd{font-weight:600;font-size:17px;margin-top:4px}
 .shot{flex:none;scroll-snap-align:start;overflow:hidden;border-radius:19px;position:relative;background:var(--soft);cursor:zoom-in}
 .shot:focus-visible{outline-offset:-4px}
 .shot img{display:block;height:clamp(380px,44vw,510px);width:auto}
-.bettermac .shot,.liminal .shot{width:min(85%,600px);aspect-ratio:1.42;display:grid;place-items:center;background:linear-gradient(145deg,#bfddfa,#839ad4)}
-.liminal .shot{background:linear-gradient(145deg,#e4ddfa,#aa9fca)}
-.bettermac .shot img,.liminal .shot img{position:absolute;width:90%;height:91%;object-fit:contain;filter:drop-shadow(0 5px 12px #15294d22)}
+.bettermac .shot{width:min(85%,600px);aspect-ratio:1.42;display:grid;place-items:center;background:linear-gradient(145deg,#bfddfa,#839ad4)}
+.bettermac .shot img img{position:absolute;width:90%;height:91%;object-fit:contain;filter:drop-shadow(0 5px 12px #15294d22)}
 .bettermac .shot img{width:84%;border-radius:10px}
 .moyeoul .shot{width:calc((100% - 32px)/3)}.moyeoul .shot img{width:100%;height:auto}
 #about>p{font-size:18px;max-width:800px;line-height:1.75}
@@ -87,7 +86,7 @@ dl{padding:16px 0}dt{font-size:11px}dd{font-size:13px}section{padding:22px 0 28p
 h2{font-size:22px}.details,.flow{grid-template-columns:1fr;gap:18px}.flow{gap:28px}.flow li{padding:16px}.flow strong{margin:0}
 .flow li+li:before{content:'↓';left:48%;top:-30px}
 .moyeoul .shot{width:min(62vw,280px)}.shot img{height:425px}
-.rail{gap:12px}.liminal .shot,.bettermac .shot{width:92%}
+.rail{gap:12px}.bettermac .shot{width:92%}
 #about>p{font-size:16px}.info{font-size:14px}.grid{gap:20px}.tile{gap:11px}.tile small{font-size:12px}.tile b{padding:5px 12px}.icon{width:58px}
 }
 #release .head{margin-bottom:4px}
