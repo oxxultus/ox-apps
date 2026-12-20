@@ -112,7 +112,7 @@ if (download) {
   async function refreshRelease() {
     try {
       const saved = localStorage.getItem(cacheKey) || localStorage.getItem('release:' + repo);
-      if (saved) applyRelease({repo,...JSON.parse(saved)});
+      if (saved) applyRelease({...JSON.parse(saved),repo});
     } catch { /* Storage may be blocked. */ }
     const response = await fetch('https://api.github.com/repositories/' + repoId + '/releases/latest', {
       signal: AbortSignal.timeout(8000), credentials:'omit', cache:'no-cache'
