@@ -38,7 +38,7 @@ items={
 }
 release_ids={'bettermac':1495728684}
 apps=['bettermac','moyeoul']
-projects=[key for key in items if key not in apps]
+projects=['lastdish','velo','eventdock']
 keys=apps+projects
 def icon(k,base):
  return f'<span class="icon {k}"><img src="{base}{k}/icon.png" alt=""></span>'
