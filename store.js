@@ -5,7 +5,7 @@ if (search) {
     document.querySelector('.featured').hidden = !!query;
     for (const section of document.querySelectorAll('section')) {
       for (const tile of section.querySelectorAll('.tile')) {
-        tile.hidden = !tile.textContent.toLowerCase().includes(query);
+        tile.hidden = !(tile.textContent+' '+tile.dataset.search).toLowerCase().includes(query);
       }
       section.hidden = !section.querySelector('.tile:not([hidden])');
     }
