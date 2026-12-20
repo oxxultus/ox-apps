@@ -6,16 +6,16 @@ github='https://github.com/oxxultus/'
 def item(name,subtitle,category,platform,version,desc,stack,features,shots,repo='',release='',flow=()):
  return dict(name=name,subtitle=subtitle,category=category,platform=platform,version=version,desc=desc,stack=stack,features=features,shots=shots,repo=repo,release=release,flow=flow)
 items={
-'bettermac':item('BetterMac','Mac 배터리 관리와 팬 제어','유틸리티','macOS 14+','0.5.4',
-'전원에 오래 연결해 두는 MacBook은 원하는 잔량에서 충전을 멈추도록 설정하세요. 조용한 회의실에서 작업할 때와 영상을 렌더링할 때는 서로 다른 팬 설정을 쓸 수 있습니다. BetterMac은 메뉴 막대에서 배터리 온도와 팬 회전수를 보여주고, 충전 상한과 냉각 방식을 직접 조절할 수 있게 해줍니다.',
+'bettermac':item('BetterMac','Mac 배터리 관리와 팬 제어','유틸리티','macOS 14+','0.6.3',
+'화면 상단의 노치에 마우스를 올리고 두 눈을 클릭해 보세요. 배터리를 누르면 충전 상태를, 터빈을 누르면 팬 회전수를 확인할 수 있습니다. 전원에 오래 연결해 둘 때는 충전 상한을 정하고, 조용한 곳에서 작업할 때는 저소음 프리셋을 선택하세요.',
 'Swift · SwiftUI · WidgetKit',
-[('충전 상한 설정','배터리 카드에서 충전 상한을 30~100%로 설정합니다. 예를 들어 평소에는 80%에 맞추고 외출 전에는 100%로 바꿀 수 있습니다. 80% 미만은 별도 허용이 필요합니다.'),
+[('배터리와 충전 상한','잔량과 온도, 충전 사이클과 충전 추이를 확인하세요. 충전 제어를 지원하는 MacBook에서는 평소에 충전 상한을 80%로 두고 외출 전에 100%로 바꿀 수 있습니다.'),
  ('팬 속도와 온도별 제어','팬별 회전수(RPM)를 확인하고 자동·저소음·균형·최대 모드를 선택하세요. 사용자 프리셋에서는 온도에 따라 팬 속도를 다르게 지정할 수 있습니다.'),
- ('배터리 상태 확인','현재 잔량과 온도, 충전 사이클과 충전 추이를 함께 확인하세요. 카드 색상으로 충전 중인지, 어댑터 전원으로 작동 중인지도 구분할 수 있습니다.'),
- ('메뉴 막대와 위젯','자주 보는 카드의 순서와 너비를 조절하세요. 데스크탑 위젯에서는 배터리와 팬 상태, 잠자기 방지 시간을 확인할 수 있습니다.'),
- ('화면과 잠자기 설정','디스플레이별 밝기와 해상도, 주사율을 바꾸고 긴 작업이 끝날 때까지 잠자기 방지 타이머를 설정하세요.'),
+ ('노치 빠른 제어','모양과 노치 설정에서 자주 쓰는 기능만 골라 순서를 바꾸세요. 노치에서 항목을 누르면 바로 아래에 조작부가 펼쳐집니다.'),
+ ('데스크탑 위젯','배터리와 팬 상태를 한눈에 보고, 위젯에서 잠자기 방지 타이머를 30분 또는 1시간으로 시작할 수 있습니다.'),
+ ('사진 변환','사진을 노치에 놓고 JPEG, PNG, WebP 중 원하는 형식과 저장 위치를 선택하세요. 원본은 그대로 남습니다.'),
  ('기종별 지원 범위','충전 제어와 팬 센서 접근에는 각각 헬퍼 승인이 필요합니다. 팬이 없는 MacBook Air에서는 팬 제어가 표시되지 않습니다. macOS와 펌웨어에 따라 충전 상한이 적용되지 않거나 잔량 보정 중 일시적으로 초과될 수 있습니다.')],
-[('popup','메뉴 막대 제어판'),('compact','간결한 보기'),('editing','카드 편집'),('widget-combined','데스크탑 위젯')],github+'ox-bettermac','v0.5.4/BetterMac-0.5.4-arm64.dmg'),
+[('notch','노치에서 배터리 상태 확인'),('notch-fan','팬 회전수와 프리셋'),('notch-light','잠자기 방지 타이머'),('appearance','모양과 노치 설정'),('widget-combined','데스크탑 위젯')],github+'ox-bettermac','v0.6.3/BetterMac-0.6.3-arm64.dmg'),
 'moyeoul':item('Moyeoul','친구와 함께 가꾸는 작은 농장','생활 게임','iOS','',
 '모여울은 작은 텃밭에서 시작하는 3D 생활 게임입니다. 농장에서 작물을 수확하고, 작은 차를 타고 시계탑이 있는 마을로 떠나 보세요. 친구와 함께 농장을 가꾸거나 곁을 따라다니는 새와 상점가를 둘러볼 수 있습니다.',
 'Unity · C# · iOS',
@@ -63,7 +63,7 @@ def listing(section,group,base):
  return f'<section id="{section.lower()}"><h2>{section}</h2><div class="grid">'+''.join(tile(k,base) for k in group)+'</div></section>'
 home='''<div class="headline"><div><h1>Apps &amp; Projects</h1><input type="search" aria-label="앱과 프로젝트 검색" placeholder="이름 또는 기능 검색"></div><img src="cat.svg" alt=""></div>
 <div class="featured">
-<a href="bettermac/" class="feature mac"><strong>BetterMac</strong><span>메뉴 막대에서 충전 상한과 팬 속도 조절</span><img src="bettermac/popup.png" alt=""></a>
+<a href="bettermac/" class="feature mac"><strong>BetterMac</strong><span>노치에서 충전 상한과 팬 속도 조절</span><picture><source media="(prefers-color-scheme: dark)" srcset="bettermac/notch.png"><img src="bettermac/notch-light.png" alt=""></picture></a>
 <a href="moyeoul/" class="feature village"><strong>Moyeoul</strong><span>친구와 함께하는 여울 마을 이야기</span><img src="moyeoul/play3.png" alt=""></a>
 </div>'''
 home+=listing('Apps',apps,'./')+listing('Projects',projects,'./')+'<p role="status" hidden>검색 결과가 없습니다. 다른 이름이나 기능으로 검색해 보세요.</p>'
