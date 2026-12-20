@@ -51,16 +51,16 @@ def page(title,description,content,key=''):
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · Oxxultus</title><meta name="description" content="{escape(description)}">
-<link rel="icon" href="{base}{key or 'bettermac'}/icon.png">
+<link rel="icon" href="{base}{key+'/icon.png' if key else 'cat.svg'}">
 <link rel="stylesheet" href="{base}store.css"><script defer src="{base}store.js"></script>
 </head><body>
 <header><nav><a class="brand" href="{base}">Oxxultus<span>.</span></a><a href="{base}#apps">Apps</a><a href="{base}#projects">Projects</a><a class="profile" href="https://github.com/oxxultus">GitHub ↗</a></nav></header>
 <main>{content}</main>
-<footer><a href="{base}">Oxxultus</a><a href="https://oxxultus.github.io/resume/">Portfolio ↗</a><a href="mailto:oxxultus@gmail.com">Email ↗</a></footer>
+<footer><a href="{base}">Oxxultus</a><a href="https://oxxultus.github.io/ox-resume/">Portfolio ↗</a><a href="mailto:oxxultus@gmail.com">Email ↗</a></footer>
 </body></html>'''
 def listing(section,group,base):
  return f'<section id="{section.lower()}"><h2>{section}</h2><div class="grid">'+''.join(tile(k,base) for k in group)+'</div></section>'
-home='''<div class="headline"><h1>앱과 프로젝트</h1><input type="search" aria-label="앱과 프로젝트 검색" placeholder="이름 또는 기능 검색"></div>
+home='''<div class="headline"><div><h1>Apps &amp; Projects</h1><input type="search" aria-label="앱과 프로젝트 검색" placeholder="이름 또는 기능 검색"></div><img src="cat.svg" alt=""></div>
 <div class="featured">
 <a href="bettermac/" class="feature mac"><strong>BetterMac</strong><span>메뉴 막대에서 충전 상한과 팬 속도 조절</span><img src="bettermac/popup.png" alt=""></a>
 <a href="moyeoul/" class="feature village"><strong>Moyeoul</strong><span>친구와 함께하는 여울 마을 이야기</span><img src="moyeoul/play3.png" alt=""></a>
@@ -78,7 +78,7 @@ for key,d in items.items():
  else:
   action='<a class="primary" href="#about">자세히 보기</a>'
  content=f'''<a class="back" href="../#{group.lower()}">‹ &nbsp;{group}</a>
-<div class="intro">{icon(key,'../')}<div><h1>{name}</h1><p>{d['subtitle']}</p><div class="actions">{action}</div></div><button id="share" aria-label="페이지 공유">공유 ↑</button></div>
+<div class="intro">{icon(key,'../')}<div><h1>{name}</h1><p>{d['subtitle']}</p><div class="actions">{action}</div></div><button id="share" aria-label="페이지 공유">공유 ↗</button></div>
 <div id="notice" role="status"></div>'''
  meta=[('유형',group[:-1]),('카테고리',d['category']),('플랫폼',d['platform']),('버전',d['version']) if d['version'] else ('언어','한국어') if key=='moyeoul' else ('개발',d['stack'].split(' · ')[0])]
  content+='<dl>'+''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k,v in meta)+'</dl>'
