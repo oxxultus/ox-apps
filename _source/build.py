@@ -3,8 +3,8 @@ from html import escape
 import os
 os.chdir(Path(__file__).resolve().parent.parent)
 github='https://github.com/oxxultus/'
-def item(name,subtitle,category,platform,version,desc,stack,features,shots,repo='',release='',flow=()):
- return dict(name=name,subtitle=subtitle,category=category,platform=platform,version=version,desc=desc,stack=stack,features=features,shots=shots,repo=repo,release=release,flow=flow)
+def item(name,subtitle,category,platform,version,desc,stack,features,shots,repo='',release='',flow=(),status=''):
+ return dict(name=name,subtitle=subtitle,category=category,platform=platform,version=version,desc=desc,stack=stack,features=features,shots=shots,repo=repo,release=release,flow=flow,status=status)
 items={
 'bettermac':item('BetterMac','Mac 배터리 관리와 팬 제어','유틸리티','macOS 14+','0.6.3',
 '화면 상단의 노치에 마우스를 올리고 두 눈을 클릭해 보세요. 배터리를 누르면 충전 상태를, 터빈을 누르면 팬 회전수를 확인할 수 있습니다. 전원에 오래 연결해 둘 때는 충전 상한을 정하고, 조용한 곳에서 작업할 때는 저소음 프리셋을 선택하세요.',
@@ -16,6 +16,13 @@ items={
  ('사진 변환','사진을 노치에 놓고 JPEG, PNG, WebP 중 원하는 형식과 저장 위치를 선택하세요. 원본은 그대로 남습니다.'),
  ('기종별 지원 범위','충전 제어와 팬 센서 접근에는 각각 헬퍼 승인이 필요합니다. 팬이 없는 MacBook Air에서는 팬 제어가 표시되지 않습니다. macOS와 펌웨어에 따라 충전 상한이 적용되지 않거나 잔량 보정 중 일시적으로 초과될 수 있습니다.')],
 [('notch','노치에서 배터리 상태 확인'),('notch-fan','팬 회전수와 프리셋'),('notch-light','잠자기 방지 타이머'),('appearance','모양과 노치 설정'),('widget-combined','데스크탑 위젯')],github+'ox-bettermac','v0.6.3/BetterMac-0.6.3-arm64.dmg'),
+'cadre':item('Cadre','AI 에이전트 작업 공간','개발 도구','데스크톱','',
+'Cadre는 여러 AI 코딩 에이전트와 한 프로젝트에서 일하는 데스크톱 앱입니다. 한 대화에서 기능 구현을 맡기고, 다른 대화에서는 별도의 에이전트에게 변경된 코드를 검토해 달라고 할 수 있습니다. T3 Code를 기반으로 개발 중인 비공식 포크입니다.',
+'Electron · React · Rust',
+[('프로젝트별 대화','프로젝트마다 대화를 따로 관리하고, 이전에 작업하던 대화로 돌아갈 수 있습니다.'),
+ ('코드 검토','대화를 나눈 프로젝트에서 파일을 열고 Git 변경 내역을 비교합니다.'),
+ ('실행과 확인','터미널에서 테스트를 실행하고 내장 브라우저로 화면을 확인합니다.')],
+[],status='개발 중'),
 'moyeoul':item('Moyeoul','친구와 함께 가꾸는 작은 농장','생활 게임','iOS','',
 '모여울은 작은 텃밭에서 시작하는 3D 생활 게임입니다. 농장에서 작물을 수확하고, 작은 차를 타고 시계탑이 있는 마을로 떠나 보세요. 친구와 함께 농장을 가꾸거나 곁을 따라다니는 새와 상점가를 둘러볼 수 있습니다.',
 'Unity · C# · iOS',
@@ -37,7 +44,7 @@ items={
 [('프로젝트 생성','React, Vue, Next.js, Spring Boot 등 만들고 싶은 서비스에 맞는 구성을 선택합니다.'),('빌드 상태 확인','격리된 환경에서 빌드를 실행하고 진행 로그를 실시간으로 확인합니다.'),('결과 탐색','생성된 폴더와 파일을 트리로 살펴보고 각 파일의 내용을 확인합니다.')],[],flow=[('요청','서비스와 기술 선택'),('생성','파일과 코드 작성'),('빌드','실행 결과 확인')])
 }
 release_ids={'bettermac':1495728684}
-apps=['bettermac','moyeoul']
+apps=['bettermac','cadre','moyeoul']
 projects=['lastdish','velo','eventdock']
 keys=apps+projects
 def icon(k,base):
@@ -81,7 +88,11 @@ for key,d in items.items():
  content=f'''<a class="back" href="../#{group.lower()}">‹ &nbsp;{group}</a>
 <div class="intro">{icon(key,'../')}<div><h1>{name}</h1><p>{d['subtitle']}</p><div class="actions">{action}</div></div><button id="share" aria-label="페이지 공유">공유 ↗</button></div>
 <div id="notice" role="status"></div>'''
- meta=[('유형',group[:-1]),('카테고리',d['category']),('플랫폼',d['platform']),('버전',d['version']) if d['version'] else ('언어','한국어') if key=='moyeoul' else ('개발',d['stack'].split(' · ')[0])]
+ meta=[('유형',group[:-1]),('카테고리',d['category']),('플랫폼',d['platform'])]
+ if d['status']:meta.append(('상태',d['status']))
+ elif d['version']:meta.append(('버전',d['version']))
+ elif key=='moyeoul':meta.append(('언어','한국어'))
+ else:meta.append(('개발',d['stack'].split(' · ')[0]))
  content+='<dl>'+''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k,v in meta)+'</dl>'
  if d['shots']:
   cards=''.join(f'<button class="shot" aria-label="{label} 확대"><img src="{img}.png" alt="{label}"></button>' for img,label in d['shots'])

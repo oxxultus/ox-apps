@@ -49,7 +49,7 @@ section{padding:30px 0 38px;scroll-margin:16px}
 .arrows button,dialog button{background:var(--soft)}
 .tile b,#share,.arrows button,dialog button{border-radius:999px;color:var(--accent);font-size:14px;white-space:nowrap;padding:6px 15px}
 .icon{width:68px;aspect-ratio:1;display:block;flex:none;overflow:hidden;border-radius:22%;box-shadow:0 0 0 1px #8882}
-.icon img{width:100%;height:100%;display:block;object-fit:cover}.icon.bettermac img{transform:translateY(4.1%) scale(1.24)}
+.icon img{width:100%;height:100%;display:block;object-fit:cover}.icon.bettermac img,.icon.cadre img{transform:translateY(4.1%) scale(1.24)}
 .back{display:inline-block;margin:26px 0 20px;font-weight:600}
 .intro{gap:30px;padding-block:38px;margin-bottom:24px}
 .intro .icon{width:clamp(140px,17vw,184px)}
