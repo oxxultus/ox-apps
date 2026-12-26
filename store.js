@@ -82,6 +82,8 @@ if (download) {
     if (!/^oxxultus\/[a-z0-9][a-z0-9_.-]*$/i.test(name)) throw new Error('Unexpected release owner');
     return 'https://github.com/' + name;
   }
+  const isZip = download.dataset.archive === 'ZIP';
+  const filePattern = isZip ? /^Cadre-mac-arm64\.zip$/ : /^[a-z0-9._-]+[-_.](arm64|aarch64|universal)\.dmg$/i;
   const cacheKey = 'release:' + repoId;
   const section = document.querySelector('#release');
   const date = section.querySelector('time');
@@ -89,7 +91,7 @@ if (download) {
   const fallback = version.textContent;
   function applyRelease(data) {
     if (!/^v?\d+(?:\.\d+){1,3}$/.test(data.tag) ||
-        !/^[a-z0-9._-]+[-_.](arm64|aarch64|universal)\.dmg$/i.test(data.file) ||
+        !filePattern.test(data.file) ||
         typeof data.notes !== 'string' || !Number.isFinite(Date.parse(data.published))) return false;
     const number = data.tag.replace(/^v/, '');
     if (number.localeCompare(fallback, 'en', {numeric:true}) < 0) return false;
@@ -125,12 +127,13 @@ if (download) {
     const candidates = release.assets.filter(asset =>
       asset.state === 'uploaded' && asset.size > 0 &&
       asset.browser_download_url === base + 'download/' + release.tag_name + '/' + asset.name);
-    const dmg = candidates.find(a => /[-_.](arm64|aarch64)\.dmg$/i.test(a.name)) ||
-                candidates.find(a => /[-_.]universal\.dmg$/i.test(a.name));
-    if (!dmg) return;
+    const installer = isZip ? candidates.find(a => filePattern.test(a.name)) :
+      candidates.find(a => /[-_.](arm64|aarch64)\.dmg$/i.test(a.name)) ||
+      candidates.find(a => /[-_.]universal\.dmg$/i.test(a.name));
+    if (!installer) return;
     const notes = (release.body || '').trim().replace(/\*\*|\x60/g,'')
       .replace(/^#+\s+/gm,'').replace(/^[*-] /gm,'• ').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1');
-    const data = {repo:name, tag:release.tag_name, file:dmg.name, published:release.published_at,
+    const data = {repo:name, tag:release.tag_name, file:installer.name, published:release.published_at,
       notes:notes.length > 420 ? notes.slice(0,417) + '…' : notes};
     if (applyRelease(data)) localStorage.setItem(cacheKey, JSON.stringify(data));
   }

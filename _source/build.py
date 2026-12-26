@@ -16,13 +16,13 @@ items={
  ('사진 변환','사진을 노치에 놓고 JPEG, PNG, WebP 중 원하는 형식과 저장 위치를 선택하세요. 원본은 그대로 남습니다.'),
  ('기종별 지원 범위','충전 제어와 팬 센서 접근에는 각각 헬퍼 승인이 필요합니다. 팬이 없는 MacBook Air에서는 팬 제어가 표시되지 않습니다. macOS와 펌웨어에 따라 충전 상한이 적용되지 않거나 잔량 보정 중 일시적으로 초과될 수 있습니다.')],
 [('notch','노치에서 배터리 상태 확인'),('notch-fan','팬 회전수와 프리셋'),('notch-light','잠자기 방지 타이머'),('appearance','모양과 노치 설정'),('widget-combined','데스크탑 위젯')],github+'ox-bettermac','v0.6.3/BetterMac-0.6.3-arm64.dmg'),
-'cadre':item('Cadre','AI 에이전트 작업 공간','개발 도구','데스크톱','',
-'Cadre는 여러 AI 코딩 에이전트와 한 프로젝트에서 일하는 데스크톱 앱입니다. 한 대화에서 기능 구현을 맡기고, 다른 대화에서는 별도의 에이전트에게 변경된 코드를 검토해 달라고 할 수 있습니다. T3 Code를 기반으로 개발 중인 비공식 포크입니다.',
+'cadre':item('Cadre','AI 코딩 에이전트 작업 공간','개발 도구','macOS','0.1.67',
+'Cadre는 Codex와 Claude Code에 작업을 나눠 맡기고 결과를 한 창에서 검토하는 Mac 앱입니다. 예를 들어 한 에이전트가 테스트를 실행하는 동안 다른 에이전트에게 코드 리뷰를 맡길 수 있습니다. 두 결과를 확인한 뒤 출시를 승인하면 릴리스 노트 작성으로 이어집니다.',
 'Electron · React · Rust',
-[('프로젝트별 대화','프로젝트마다 대화를 따로 관리하고, 이전에 작업하던 대화로 돌아갈 수 있습니다.'),
- ('코드 검토','대화를 나눈 프로젝트에서 파일을 열고 Git 변경 내역을 비교합니다.'),
- ('실행과 확인','터미널에서 테스트를 실행하고 내장 브라우저로 화면을 확인합니다.')],
-[],status='개발 중'),
+[('프로젝트별 작업 공간','폴더를 열고 프로젝트마다 아이콘과 색상을 지정하세요. 대화 옆에서 Git 변경 사항을 비교하고 터미널과 내장 브라우저로 결과를 확인할 수 있습니다.'),
+ ('에이전트별 도구 설정','도구에서 프로젝트와 에이전트를 선택해 스킬, 플러그인, MCP 서버를 연결하세요. 각 에이전트의 로그인과 도구 설정은 따로 관리됩니다.'),
+ ('워크플로와 승인','함께 실행할 작업은 나란히 놓고, 두 작업이 끝난 뒤에 승인 단계를 연결하세요. 실행 기록에서 각 단계의 결과를 읽고 승인하거나 보류할 수 있습니다.')],
+[('workflow','테스트와 코드 리뷰를 병렬로 연결한 워크플로 편집기'),('review','결과를 확인하고 출시를 승인하거나 보류하는 화면'),('complete','릴리스 노트 작성까지 마친 실행 기록')],github+'ox-cadre','v0.1.67/Cadre-mac-arm64.zip'),
 'moyeoul':item('Moyeoul','친구와 함께 가꾸는 작은 농장','생활 게임','iOS','',
 '모여울은 작은 텃밭에서 시작하는 3D 생활 게임입니다. 농장에서 작물을 수확하고, 작은 차를 타고 시계탑이 있는 마을로 떠나 보세요. 친구와 함께 농장을 가꾸거나 곁을 따라다니는 새와 상점가를 둘러볼 수 있습니다.',
 'Unity · C# · iOS',
@@ -43,7 +43,7 @@ items={
 'Java · Spring Boot · FastAPI · Docker',
 [('프로젝트 생성','React, Vue, Next.js, Spring Boot 등 만들고 싶은 서비스에 맞는 구성을 선택합니다.'),('빌드 상태 확인','격리된 환경에서 빌드를 실행하고 진행 로그를 실시간으로 확인합니다.'),('결과 탐색','생성된 폴더와 파일을 트리로 살펴보고 각 파일의 내용을 확인합니다.')],[],flow=[('요청','서비스와 기술 선택'),('생성','파일과 코드 작성'),('빌드','실행 결과 확인')])
 }
-release_ids={'bettermac':1495728684}
+release_ids={'bettermac':1495728684,'cadre':1508042578}
 apps=['bettermac','cadre','moyeoul']
 projects=['lastdish','velo','eventdock']
 keys=apps+projects
@@ -80,7 +80,8 @@ for key,d in items.items():
  group='Apps' if key in apps else 'Projects'
  action=''
  if d['release']:
-  action=f'<a class="primary" data-release-repo="{d["repo"].split("github.com/")[1]}" data-repo-id="{release_ids[key]}" href="{d["repo"]}/releases/download/{d["release"]}">다운로드</a><small>Apple Silicon · DMG</small>'
+  archive=d['release'].rsplit('.',1)[-1].upper()
+  action=f'<a class="primary" data-archive="{archive}" data-release-repo="{d["repo"].split("github.com/")[1]}" data-repo-id="{release_ids[key]}" href="{d["repo"]}/releases/download/{d["release"]}">다운로드</a><small>Apple Silicon · {archive}</small>'
  elif d['repo']:
   action=f'<a class="primary" href="{d["repo"]}">GitHub에서 보기 ↗</a>'
  else:
@@ -95,7 +96,10 @@ for key,d in items.items():
  else:meta.append(('개발',d['stack'].split(' · ')[0]))
  content+='<dl>'+''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k,v in meta)+'</dl>'
  if d['shots']:
-  cards=''.join(f'<button class="shot" aria-label="{label} 확대"><img src="{img}.png" alt="{label}"></button>' for img,label in d['shots'])
+  cards=''
+  for img,label in d['shots']:
+   caption=f'<span>{label}</span>' if key=='cadre' else ''
+   cards+=f'<button class="shot" aria-label="{label} 확대"><img src="{img}.png" alt="{label}">{caption}</button>'
   content+=f'''<section class="gallery {key}"><div class="head"><h2>미리보기</h2><div class="arrows"><button aria-label="이전 화면">‹</button><button aria-label="다음 화면">›</button></div></div><div class="rail">{cards}</div></section>
 <dialog aria-label="화면 확대"><button class="close" aria-label="닫기">×</button><img alt=""><div><button aria-label="이전 이미지">‹</button><span></span><button aria-label="다음 이미지">›</button></div></dialog>'''
  if d['release']:
