@@ -71,9 +71,10 @@ dt{font-size:13px}dd{font-weight:600;font-size:17px;margin-top:4px}
 .bettermac .shot{width:min(85%,600px);aspect-ratio:1.42;display:grid;place-items:center;background:var(--soft)}
 .bettermac .shot img{position:absolute;width:auto;height:auto;max-width:84%;max-height:91%;border-radius:12px;filter:drop-shadow(0 5px 12px #15294d22)}
 
-.cadre .shot{width:min(92%,800px);border-radius:14px;background:none;text-align:left}
-.cadre .shot img{width:100%;height:auto;aspect-ratio:118/78;border-radius:14px}
-.cadre .shot span{display:block;padding:10px 2px 4px;color:var(--sub);font-size:14px}
+:is(.cadre,.passage) .shot{width:min(92%,800px);border-radius:14px;background:none;text-align:left}
+:is(.cadre,.passage) .shot img{width:100%;height:auto;aspect-ratio:118/78;border-radius:14px}
+.passage .shot img{aspect-ratio:3/2}
+:is(.cadre,.passage) .shot span{display:block;padding:10px 2px 4px;color:var(--sub);font-size:14px}
 .moyeoul .shot{width:calc((100% - 32px)/3)}.moyeoul .shot img{width:100%;height:auto}
 #about>p{font-size:18px;max-width:800px;line-height:1.75}
 .details{margin-top:28px}.details p,.flow p{color:var(--sub);font-size:15px}
